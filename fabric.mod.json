@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "autorejoin",
+  "version": "1.0.0",
+  "name": "Auto Rejoin",
+  "description": "Automatically reconnects to the last server and runs /server lifesteal.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.autorejoin.AutoRejoinClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "fabric-api": "*"
+  }
+}
