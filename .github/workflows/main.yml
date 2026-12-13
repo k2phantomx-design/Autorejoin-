@@ -1,0 +1,25 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Put files in place
+        run: |
+          mkdir -p src/main/java/com/example/autorejoin src/main/resources
+          mv AutoRejoinClient.java src/main/java/com/example/autorejoin/
+          mv fabric.mod.json src/main/resources/
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autorejoin-mod
+          path: build/libs/autorejoin-1.0.0.jar
